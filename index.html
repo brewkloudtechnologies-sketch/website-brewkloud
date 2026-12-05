@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrewKloud Technologies | Custom Software, AI &amp; Cybersecurity</title>
+<meta name="description" content="BrewKloud Technologies is an IT services firm in the Netherlands and Latvia specialising in custom software development, AI and cybersecurity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#05349D; --blue-2:#0B49CC; --sky:#4C9BFF; --ink:#0A1530; --ink-2:#13224A;
+  --gray:#959595; --text:#2B3552; --muted:#68728F; --line:#E3E8F3; --bg:#F6F8FD; --white:#fff;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--text);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-2);font-weight:500}
+h1,h2,h3{color:var(--ink);line-height:1.12;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-top:12px}
+.lead{font-size:18px;color:var(--muted);max-width:640px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;border:2px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(5,52,157,.6)}
+.btn-primary:hover{background:var(--blue-2);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav img{height:40px;width:auto}
+.nav ul{display:flex;gap:34px;list-style:none;font-weight:600;font-size:15px}
+.nav ul a{color:var(--text);transition:.2s}
+.nav ul a:hover{color:var(--blue-2)}
+.nav .btn{padding:10px 20px;font-size:14px}
+.menu-btn{display:none;background:none;border:0;font-size:28px;cursor:pointer;color:var(--ink)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:96px 0 110px;background:
+  radial-gradient(900px 500px at 85% -10%,rgba(76,155,255,.22),transparent 60%),
+  radial-gradient(700px 400px at -10% 110%,rgba(5,52,157,.10),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;color:var(--muted);margin:22px 0 34px;max-width:540px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+.pill{font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--text);display:flex;align-items:center;gap:8px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--sky);display:block}
+
+/* hero visual */
+.console{background:var(--ink);border-radius:22px;padding:22px 22px 26px;box-shadow:0 40px 80px -30px rgba(5,52,157,.55);position:relative}
+.console::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(140deg,rgba(76,155,255,.8),transparent 50%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.dots{display:flex;gap:7px;margin-bottom:18px}
+.dots span{width:11px;height:11px;border-radius:50%;background:#2A3a66}
+.code{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#9FB2E0;white-space:pre-wrap}
+.code b{color:#7FB5FF;font-weight:500}.code u{text-decoration:none;color:#8CE0B4}.code s{text-decoration:none;color:#6B7BA6}
+.status{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.status span{font-size:12px;font-family:'JetBrains Mono',monospace;color:#8CE0B4;background:rgba(140,224,180,.08);border:1px solid rgba(140,224,180,.25);padding:5px 10px;border-radius:8px}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--sky);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* stats */
+.stats{border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 20px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;font-size:34px;font-weight:800;color:var(--blue);letter-spacing:-.02em}
+.stat span{font-size:14px;color:var(--muted)}
+
+section{padding:100px 0}
+.alt{background:var(--bg)}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(5,52,157,.35);border-color:#C6D4F5}
+.ico{width:54px;height:54px;border-radius:14px;background:linear-gradient(140deg,var(--blue),var(--blue-2));display:grid;place-items:center;margin-bottom:22px}
+.ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:22px;font-weight:700;margin-bottom:10px}
+.card p{font-size:15.5px;color:var(--muted)}
+.card ul{list-style:none;margin-top:18px;display:grid;gap:8px}
+.card li{font-size:14.5px;font-weight:500;padding-left:24px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:2px;background:var(--sky);border-radius:2px}
+
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px;counter-reset:s}
+.step{padding:28px 24px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--blue-2);font-weight:500}
+.step h3{font-size:19px;margin:10px 0 8px;font-weight:700}
+.step p{font-size:14.5px;color:var(--muted)}
+
+/* why - dark */
+.dark{background:var(--ink);color:#B7C3E6;position:relative;overflow:hidden}
+.dark::after{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(76,155,255,.25),transparent 65%)}
+.dark h2{color:#fff}.dark .eyebrow{color:var(--sky)}.dark .lead{color:#9AA9D3}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
+.points{display:grid;gap:18px}
+.point{display:flex;gap:18px;padding:22px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.point b{display:block;color:#fff;font-size:17px;margin-bottom:3px}
+.point span{font-size:14.5px}
+.point svg{flex:none;width:28px;height:28px;stroke:var(--sky);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+
+/* locations */
+.locs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+.loc{border-radius:var(--radius);padding:36px;border:1px solid var(--line);background:#fff;display:flex;gap:22px;align-items:flex-start}
+.flag{flex:none;width:64px;height:44px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.loc h3{font-size:24px;font-weight:800}
+.loc p{color:var(--muted);font-size:15.5px;margin-top:6px}
+.loc .tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue-2);margin-top:14px;display:block}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.info{margin-top:34px;display:grid;gap:16px;font-size:15.5px}
+.info div{display:flex;gap:12px;align-items:center}
+.info svg{width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:0 30px 60px -40px rgba(5,52,157,.4);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-size:13px;font-weight:700;color:var(--ink);display:grid;gap:7px}
+input,select,textarea{font:inherit;font-size:15px;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);outline:none;transition:.2s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-2);background:#fff;box-shadow:0 0 0 4px rgba(11,73,204,.1)}
+textarea{min-height:120px;resize:vertical}
+.ok{display:none;padding:14px 16px;border-radius:12px;background:#E9F8F0;color:#106B3E;font-weight:600;font-size:14.5px}
+
+/* footer */
+footer{background:var(--ink);color:#8F9DC6;padding:60px 0 30px}
+.f-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+.f-logo{background:#fff;border-radius:12px;padding:10px 16px;display:inline-block}
+.f-logo img{height:34px}
+footer p{max-width:340px;font-size:14.5px;margin-top:16px}
+.f-links{display:flex;gap:56px;font-size:14.5px}
+.f-links div{display:grid;gap:10px;align-content:start}
+.f-links b{color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.f-links a:hover{color:#fff}
+.f-bot{padding-top:24px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero-grid,.why,.contact{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .stats .wrap{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat{border-bottom:1px solid var(--line)}
+}
+@media(max-width:700px){
+  .nav ul{display:none;position:absolute;top:74px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .nav ul li{padding:12px 0;border-bottom:1px solid var(--line)}
+  .nav .btn{display:none}
+  .menu-btn{display:block}
+  .cards,.steps,.locs,.row{grid-template-columns:1fr}
+  section{padding:70px 0}
+  .hero{padding:60px 0 70px}
+  .loc{flex-direction:column}
+  .f-links{gap:34px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" aria-label="BrewKloud Technologies home"><img src="logo.png" alt="BrewKloud logo"></a>
+    <ul id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#why">Why BrewKloud</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#contact">Start a project</a>
+    <button class="menu-btn" id="mb" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">IT Services &middot; Netherlands &amp; Latvia</span>
+      <h1 style="margin-top:16px">Software, intelligence and security, <em>brewed to fit.</em></h1>
+      <p>BrewKloud Technologies builds custom software, applies practical AI and protects what you've built. We work as one team from the Netherlands and Latvia.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact">Talk to our team &rarr;</a>
+        <a class="btn btn-ghost" href="#services">Explore services</a>
+      </div>
+      <div class="pills">
+        <span class="pill"><i></i>Custom Software</span>
+        <span class="pill"><i></i>Artificial Intelligence</span>
+        <span class="pill"><i></i>Cybersecurity</span>
+      </div>
+    </div>
+    <div class="console reveal" aria-hidden="true">
+      <div class="dots"><span></span><span></span><span></span></div>
+<div class="code"><s>// brewkloud.config</s>
+<b>const</b> stack = {
+  build:   <u>"custom software"</u>,
+  think:   <u>"applied AI"</u>,
+  protect: <u>"cybersecurity"</u>,
+  home:    [<u>"NL"</u>, <u>"LV"</u>]
+};
+
+<b>await</b> deliver(stack);<span class="cursor"></span></div>
+      <div class="status"><span>&#9679; build passing</span><span>&#9679; models deployed</span><span>&#9679; 0 critical vulns</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><strong>3</strong><span>Core practices under one roof</span></div>
+    <div class="stat"><strong>2</strong><span>Countries, one delivery team</span></div>
+    <div class="stat"><strong>EU</strong><span>GDPR-first by design</span></div>
+    <div class="stat"><strong>24/7</strong><span>Security monitoring options</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <span class="eyebrow">What we do</span>
+    <h2>Three practices. One accountable partner.</h2>
+    <p class="lead">From first prototype to hardened production, we cover the full lifecycle so you don't have to coordinate multiple vendors.</p>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Custom Software Development</h3>
+        <p>Web platforms, mobile apps, APIs and internal tools engineered around your processes, not the other way round.</p>
+        <ul><li>Web &amp; mobile applications</li><li>Cloud-native architecture</li><li>Legacy modernisation &amp; integration</li><li>DevOps &amp; CI/CD</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v1a4 4 0 0 0-3 6.5A4 4 0 0 0 8 20h1V2.5"/><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1 3 6.5A4 4 0 0 1 16 20h-1V2.5"/><path d="M12 8v12"/></svg></div>
+        <h3>Artificial Intelligence</h3>
+        <p>Practical AI that ships: assistants, automation and analytics that solve a real business problem and can be measured.</p>
+        <ul><li>LLM assistants &amp; RAG over your data</li><li>Process automation &amp; agents</li><li>Machine learning &amp; forecasting</li><li>AI governance &amp; EU AI Act readiness</li></ul>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <h3>Cybersecurity</h3>
+        <p>Find the gaps before attackers do, then build the controls and habits that keep them closed.</p>
+        <ul><li>Penetration testing &amp; code review</li><li>Cloud &amp; infrastructure hardening</li><li>NIS2, ISO 27001 &amp; GDPR support</li><li>Monitoring &amp; incident response</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="approach" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">How we work</span>
+    <h2>A clear path from idea to impact.</h2>
+    <div class="steps">
+      <div class="step reveal"><h3>Discover</h3><p>We learn your goals, users and constraints, then agree on scope, risks and success measures.</p></div>
+      <div class="step reveal"><h3>Design</h3><p>Architecture, UX and security model drafted together, so quality is built in from day one.</p></div>
+      <div class="step reveal"><h3>Deliver</h3><p>Short iterations with working software every sprint and full visibility into progress.</p></div>
+      <div class="step reveal"><h3>Evolve</h3><p>Ongoing support, monitoring and improvement as your product and threats change.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="dark">
+  <div class="wrap why">
+    <div>
+      <span class="eyebrow">Why BrewKloud</span>
+      <h2>Engineering you can trust, with a European footing.</h2>
+      <p class="lead">A small, senior team that treats your product like its own and keeps security and privacy at the centre of every decision.</p>
+    </div>
+    <div class="points">
+      <div class="point reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><div><b>Cross-border team</b><span>Collaborating across the Netherlands and Latvia gives you wide coverage and flexible working hours.</span></div></div>
+      <div class="point reveal"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Security by default</b><span>Threat modelling and secure coding practices are part of every project, not an add-on.</span></div></div>
+      <div class="point reveal"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><div><b>Outcomes over output</b><span>We tie work to business results and report on what actually moved.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="locations">
+  <div class="wrap">
+    <span class="eyebrow">Where we are</span>
+    <h2>Two countries, one team.</h2>
+    <div class="locs">
+      <div class="loc reveal">
+        <div class="flag"><svg viewBox="0 0 9 6" width="64" height="44" preserveAspectRatio="none"><rect width="9" height="2" fill="#AE1C28"/><rect y="2" width="9" height="2" fill="#fff"/><rect y="4" width="9" height="2" fill="#21468B"/></svg></div>
+        <div><h3>Netherlands</h3><p>Client partnerships, solution architecture and security consulting for businesses across the Benelux and wider EU.</p><span class="tag">HQ &middot; Europe</span></div>
+      </div>
+      <div class="loc reveal">
+        <div class="flag"><svg viewBox="0 0 9 6" width="64" height="44" preserveAspectRatio="none"><rect width="9" height="6" fill="#9E3039"/><rect y="2.4" width="9" height="1.2" fill="#fff"/></svg></div>
+        <div><h3>Latvia</h3><p>Engineering and AI delivery hub with a strong technical talent base and close alignment with our Dutch team.</p><span class="tag">Delivery &middot; Baltics</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow">Get in touch</span>
+      <h2>Let's build something solid.</h2>
+      <p class="lead">Tell us what you're working on. We'll reply within one business day.</p>
+      <div class="info">
+        <div><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>info@brewkloud.com</div>
+        <div><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Netherlands &amp; Latvia</div>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row">
+        <label>Name<input name="name" required placeholder="Your name"></label>
+        <label>Work email<input name="email" type="email" required placeholder="you@company.com"></label>
+      </div>
+      <div class="row">
+        <label>Company<input name="company" placeholder="Company name"></label>
+        <label>Interested in
+          <select name="topic"><option>Custom software development</option><option>Artificial intelligence</option><option>Cybersecurity</option><option>Not sure yet</option></select>
+        </label>
+      </div>
+      <label>How can we help?<textarea name="msg" placeholder="A few lines about your goals or challenge"></textarea></label>
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <div class="ok" id="ok" role="status">Thanks! Your message is ready. Please also email us at info@brewkloud.com so we receive it.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <span class="f-logo"><img src="logo.png" alt="BrewKloud"></span>
+        <p>Custom software, AI and cybersecurity from our teams in the Netherlands and Latvia.</p>
+      </div>
+      <div class="f-links">
+        <div><b>Services</b><a href="#services">Software</a><a href="#services">AI</a><a href="#services">Cybersecurity</a></div>
+        <div><b>Company</b><a href="#approach">Approach</a><a href="#why">Why us</a><a href="#locations">Locations</a><a href="#contact">Contact</a></div>
+      </div>
+    </div>
+    <div class="f-bot"><span>&copy; <span id="y">2026</span> BrewKloud Technologies. All rights reserved.</span><span>Netherlands &middot; Latvia</span></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+var m=document.getElementById('menu');
+document.getElementById('mb').onclick=function(){m.classList.toggle('open')};
+m.addEventListener('click',function(e){if(e.target.tagName==='A')m.classList.remove('open')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,ok=true;
+  ['name','email'].forEach(function(n){var el=f[n];var bad=!el.value.trim()||(n==='email'&&!/^\S+@\S+\.\S+$/.test(el.value));el.style.borderColor=bad?'#D93025':'';if(bad)ok=false});
+  if(ok){document.getElementById('ok').style.display='block';f.reset()}
+});
+</script>
+</body>
+</html>
